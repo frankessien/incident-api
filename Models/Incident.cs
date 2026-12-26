@@ -20,7 +20,6 @@ namespace incident_api.Models
         public string ReportedBy { get; set; } = null!;
         public IncidentPriority Priority { get; set; }
         public IncidentStatus Status { get; set; }
-        
         public int? TechnicianId { get; set; }
         public Technician? Technician { get; set; } 
         public IncidentComment? Comment {get; set; } 

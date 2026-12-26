@@ -1,13 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+
 using incident_api.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace incident_api.Data
 {
-    public class IncidentResponsContext : DbContext
+    public class IncidentResponseDbContext : DbContext
     {
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
