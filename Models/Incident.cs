@@ -22,6 +22,8 @@ namespace incident_api.Models
         public IncidentStatus Status { get; set; }
         
         public int? TechnicianId { get; set; }
+        public Technician? Technician { get; set; } 
+        public IncidentComment? Comment {get; set; } 
         public DateTime CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
         public DateTime? ResolvedAt { get; set; }

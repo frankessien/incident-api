@@ -8,6 +8,7 @@ namespace incident_api.Models
         [Key]
         public int Id { get; set; }
         public int IncidentId { get; set; }
+        public Incident Incident { get; set; } = null!;
 
         [Required, StringLength(200)]
         public string Message { get; set; } = null!;
