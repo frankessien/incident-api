@@ -15,7 +15,7 @@ partial class IncidentResponsContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261226153304_initCreate";
+    public override string LastMigrationId => "20261226154556_addedSeedData";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -70,6 +70,67 @@ partial class IncidentResponsContextModelSnapshot : ModelSnapshot
                 b.HasIndex("TechnicianId");
 
                 b.ToTable("Incidents");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        CreatedAt = new DateTime(2026, 12, 23, 9, 15, 0, 0, DateTimeKind.Unspecified),
+                        Description = "HP LaserJet 400 not responding to print jobs since 9 AM.",
+                        Priority = 0,
+                        ReferenceCode = "INC-001",
+                        ReportedBy = "j.smith",
+                        Status = 3,
+                        Title = "Printer offline on 3rd floor"
+                    },
+                    new
+                    {
+                        Id = 2,
+                        CreatedAt = new DateTime(2026, 12, 24, 14, 30, 0, 0, DateTimeKind.Unspecified),
+                        Description = "Exchange server not sending outbound mail. Affects all departments.",
+                        Priority = 3,
+                        ReferenceCode = "INC-002",
+                        ReportedBy = "m.chen",
+                        Status = 4,
+                        TechnicianId = 2,
+                        Title = "Email server down"
+                    },
+                    new
+                    {
+                        Id = 3,
+                        CreatedAt = new DateTime(2026, 12, 20, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                        Description = "Speeds dropping below 5 Mbps during video calls.",
+                        Priority = 1,
+                        ReferenceCode = "INC-003",
+                        ReportedBy = "a.okafor",
+                        ResolvedAt = new DateTime(2026, 12, 20, 16, 45, 0, 0, DateTimeKind.Unspecified),
+                        Status = 5,
+                        TechnicianId = 1,
+                        Title = "Slow internet in meeting room B"
+                    },
+                    new
+                    {
+                        Id = 4,
+                        CreatedAt = new DateTime(2026, 12, 25, 8, 10, 0, 0, DateTimeKind.Unspecified),
+                        Description = "Windows Update stuck at 87%, machine stuck in reboot loop.",
+                        Priority = 2,
+                        ReferenceCode = "INC-004",
+                        ReportedBy = "r.patel",
+                        Status = 4,
+                        TechnicianId = 1,
+                        Title = "Laptop won't boot after update"
+                    },
+                    new
+                    {
+                        Id = 5,
+                        CreatedAt = new DateTime(2026, 12, 25, 2, 0, 0, 0, DateTimeKind.Unspecified),
+                        Description = "Nightly SQL backup to NAS failed with disk full error.",
+                        Priority = 2,
+                        ReferenceCode = "INC-005",
+                        ReportedBy = "system",
+                        Status = 3,
+                        Title = "Backup job failed"
+                    });
             });
 
         modelBuilder.Entity("incident_api.Models.IncidentComment", b =>
@@ -100,6 +161,16 @@ partial class IncidentResponsContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("IncidentComments");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        Author = "John Smith",
+                        CreatedAt = new DateTime(2026, 12, 26, 14, 30, 0, 0, DateTimeKind.Unspecified),
+                        IncidentId = 1,
+                        Message = "Server restored to full capacity after failover to backup cluster. Root cause: disk failure on node-3."
+                    });
             });
 
         modelBuilder.Entity("incident_api.Models.Technician", b =>
@@ -123,6 +194,29 @@ partial class IncidentResponsContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("Technicians");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        Email = "james@email.com",
+                        FullName = "james",
+                        IsActive = true
+                    },
+                    new
+                    {
+                        Id = 2,
+                        Email = "Frank@email.com",
+                        FullName = "Frank",
+                        IsActive = true
+                    },
+                    new
+                    {
+                        Id = 3,
+                        Email = "Mike@email.com",
+                        FullName = "Mike",
+                        IsActive = false
+                    });
             });
 
         modelBuilder.Entity("incident_api.Models.Incident", b =>
