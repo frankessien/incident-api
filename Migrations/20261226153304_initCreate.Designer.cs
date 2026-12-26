@@ -10,7 +10,7 @@ using incident_api.Data;
 
 namespace incident_api.Migrations;
 
-[DbContext(typeof(IncidentResponsContext))]
+[DbContext(typeof(IncidentResponseDbContext))]
 [Migration("20261226153304_initCreate")]
 partial class _20261226153304_initCreate
 {

@@ -17,5 +17,7 @@ namespace incident_api.Models
         public bool IsActive { get; set; } = true;
 
         public ICollection<Incident> AssignedIncidents = [];
+
+       
     }
 }

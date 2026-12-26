@@ -4,8 +4,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace incident_api.Data
 {
-    public class IncidentResponseDbContext : DbContext
-    {
+    public class IncidentResponseDbContext(DbContextOptions<IncidentResponseDbContext> options) : DbContext(options)
+    {   
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlite("Data Source = incidentResponse.db")

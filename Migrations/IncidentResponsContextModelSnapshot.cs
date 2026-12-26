@@ -9,7 +9,7 @@ using incident_api.Data;
 
 namespace incident_api.Migrations;
 
-[DbContext(typeof(IncidentResponsContext))]
+[DbContext(typeof(IncidentResponsContextModelSnapshot))]
 partial class IncidentResponsContextModelSnapshot : ModelSnapshot
 {
     // If you encounter a merge conflict in the line below, it means you need to

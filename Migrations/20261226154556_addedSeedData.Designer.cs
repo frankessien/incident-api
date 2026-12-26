@@ -10,7 +10,7 @@ using incident_api.Data;
 
 namespace incident_api.Migrations;
 
-[DbContext(typeof(IncidentResponsContext))]
+[DbContext(typeof(IncidentResponsContextModelSnapshot))]
 [Migration("20261226154556_addedSeedData")]
 partial class _20261226154556_addedSeedData
 {

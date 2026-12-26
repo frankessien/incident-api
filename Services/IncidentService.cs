@@ -12,13 +12,14 @@ namespace incident_api.Services
         private readonly IncidentResponseDbContext  _db = db;      
         public async Task<IncidentRequestResponse> CreateIncidentAsync(CreateIncidentRequest req)
         {   
-            var referenceCode = await _db.Incidents.Where(i => i.ReferenceCode.StartsWith("INC")).MaxAsync(i => i.Id);
+            int code = await _db.Incidents.Where(i => i.ReferenceCode.StartsWith("INC")).MaxAsync(i => i.Id);
             var id = await _db.Incidents.Select(i => i.ReferenceCode).CountAsync();
             var incident = new Incident()
             {
                 Title = req.Title,
+                
                 Description = req.Description,
-                ReferenceCode = $"INC-{id : D3}",
+                ReferenceCode = $"INC-{code:D4}",
                 ReportedBy = req.ReportedBy,
                 Priority = req.Priority,
                 Status = req.Status,
@@ -92,6 +93,44 @@ namespace incident_api.Services
                 Status = incident.Status,
                 CreatedAt = incident.CreatedAt
             };
+        }
+
+        public async Task<bool> UpdateStatus(int id, IncidentStatusUpdate req)
+        {
+            var incident = await _db.Incidents.FirstOrDefaultAsync(i => i.Id ==id);
+            if(incident is null)
+            {
+                return false;
+            }
+
+            incident.Status = req.Status;
+            await _db.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> AssignTechnician(int id)
+        {
+            var incident = await _db.Incidents.FirstOrDefaultAsync(i => i.Id ==id);
+            if(incident is null)
+            {
+                throw new KeyNotFoundException();
+            }
+            if(incident.TechnicianId is not null)
+            {
+                throw new InvalidOperationException();
+            }
+            
+            var activeTechs = await _db.Technicians.Where(t => t.IsActive).ToListAsync();
+            if(activeTechs.Count < 0)
+            {
+                throw new InvalidOperationException();
+            }
+            Technician tech = activeTechs[Random.Shared.Next(activeTechs.Count)];
+            incident.TechnicianId = tech.Id;
+
+            await _db.SaveChangesAsync();
+            return true;
+        
         }
     }
 
